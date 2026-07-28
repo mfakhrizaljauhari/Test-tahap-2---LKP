@@ -1,0 +1,432 @@
+:root {
+  --ink: #1E1533;
+  --ink-soft: #5C566E;
+  --ink-faint: #948EA8;
+  --purple-900: #241748;
+  --purple-800: #341C6B;
+  --purple-700: #4A2A8C;
+  --purple-600: #6540B4;
+  --purple-400: #9575D6;
+  --purple-100: #F1ECFB;
+  --gold-600: #C79A44;
+  --paper: #FFFFFF;
+  --panel: #FAF8FE;
+  --line: #EBE6F5;
+  --shadow-sm: 0 8px 22px -14px rgba(36, 23, 72, 0.28);
+  --shadow-md: 0 22px 46px -20px rgba(36, 23, 72, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px -16px rgba(36,23,72,0.25);
+}
+
+.nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  transition: padding 0.3s ease;
+}
+
+.navbar--scrolled .nav-inner {
+  padding: 14px 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-radius: 7px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--purple-700);
+  background: var(--purple-100);
+}
+
+.chev {
+  width: 8px;
+  height: 8px;
+  opacity: 0.6;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-login {
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: linear-gradient(140deg, var(--purple-600), var(--purple-800));
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 8px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--purple-900);
+  margin: 4px 0;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  padding: 172px 24px 100px;
+  overflow: hidden;
+  text-align: center;
+  background-color: var(--paper);
+}
+
+/* Purple gradient from top-to-bottom and edges-to-center */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(to bottom, rgba(101, 64, 180, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(74, 42, 140, 0.08) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle modern grid focused in the center */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  /* Mask to fade out the grid at the edges, keeping focus on center */
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple-700);
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.06s forwards;
+}
+
+.eyebrow i {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--gold-600);
+}
+
+h1 {
+  margin: 22px 0 16px;
+  font-weight: 800;
+  font-size: clamp(32px, 4.6vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--purple-900);
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.12s forwards;
+}
+
+h1 .accent {
+  background: linear-gradient(100deg, var(--purple-600), var(--purple-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subhead {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 23px);
+  color: var(--purple-700);
+  margin: 0 0 22px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.18s forwards;
+}
+
+.subhead i {
+  display: block;
+  width: 28px;
+  height: 1.5px;
+  background: var(--purple-400);
+}
+
+.lede {
+  max-width: 600px;
+  margin: 0 auto 36px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.24s forwards;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--purple-600), var(--purple-800));
+  color: #fff;
+  font-weight: 700;
+  font-size: 15.5px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.3s forwards;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.cta svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- FEATURES ---------- */
+.features {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 76px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.38s forwards;
+}
+
+.feature {
+  padding: 0 32px;
+  position: relative;
+}
+
+.feature+.feature::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1.5px solid var(--purple-400);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--purple-700);
+}
+
+.feature:hover .feature-icon {
+  background: var(--purple-100);
+  border-color: var(--purple-400);
+}
+
+.feature h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--purple-900);
+}
+
+.feature p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 32px;
+  }
+
+  .feature+.feature::before {
+    display: none;
+  }
+}
+
+@media (max-width:520px) {
+  .hero {
+    padding: 140px 20px 72px;
+  }
+
+  .nav-inner {
+    padding: 13px 18px;
+  }
+
+  .brand-logo {
+    height: 34px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple-600);
+  outline-offset: 3px;
+}
